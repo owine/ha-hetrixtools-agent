@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/owine/ha-hetrixtools-agent/compare/hetrixtools-agent-v0.3.2...hetrixtools-agent-v0.4.0) (2026-11-30)
+
+**1 feature**
+
+### ✨ Features
+
+- re-vendor HetrixTools agent 2.4.3 (disk IO and network collection fixes) ([#92](https://github.com/owine/ha-hetrixtools-agent/issues/92))
+
 ## [0.3.2](https://github.com/owine/ha-hetrixtools-agent/compare/hetrixtools-agent-v0.3.1...hetrixtools-agent-v0.3.2) (2026-11-28)
 
 **1 dependency update**
