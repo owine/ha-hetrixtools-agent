@@ -20,15 +20,16 @@ permissions:
 
 jobs:
   rerun:
-    # Follows @main like the Renovate presets it pairs with, so a fix to the
-    # reusable workflow reaches every consumer on its next tick.
+    # Renovate pins this to renovate-config's main by digest and soaks each
+    # bump 3 days. To pick up a change to the reusable workflow now, tick the
+    # bump under the Dependency Dashboard's "Pending Status Checks".
     uses: owine/renovate-config/.github/workflows/apk-arch-rerun.yml@cd2f3e0e220ecc8fe59b6127669d2293ad9f5389 # main
     with:
       # Boot, not Build: Build runs only on main and on releases, so it never
       # builds a PR. Boot builds amd64 and aarch64 natively on pull_request.
       workflow: boot.yaml
+      # The workflow reads the Alpine line from this Dockerfile at each PR
+      # head, so a PR that moves the base to a new line is checked against
+      # that line. A run fails red if the default branch's Dockerfile names
+      # no line, or more than one.
       dockerfile: hetrixtools-agent/Dockerfile
-      # A second place the Alpine line is written: bump it together with
-      # `branch=` in renovate.json's apk registryUrls. A stale value fails
-      # safe (pins show as missing, nothing is rerun).
-      alpine-branch: v3.24
