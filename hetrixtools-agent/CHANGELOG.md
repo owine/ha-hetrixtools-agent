@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.1](https://github.com/owine/ha-hetrixtools-agent/compare/hetrixtools-agent-v0.4.0...hetrixtools-agent-v0.4.1) (2026-12-05)
+
+_No user-facing changes._
+
 ## [0.4.0](https://github.com/owine/ha-hetrixtools-agent/compare/hetrixtools-agent-v0.3.2...hetrixtools-agent-v0.4.0) (2026-11-30)
 
 **1 feature**
