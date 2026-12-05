@@ -22,7 +22,7 @@ jobs:
   rerun:
     # Follows @main like the Renovate presets it pairs with, so a fix to the
     # reusable workflow reaches every consumer on its next tick.
-    uses: owine/renovate-config/.github/workflows/apk-arch-rerun.yml@2fb58a511bc73830673d0caf2f575453296563fd # main
+    uses: owine/renovate-config/.github/workflows/apk-arch-rerun.yml@cd2f3e0e220ecc8fe59b6127669d2293ad9f5389 # main
     with:
       # Boot, not Build: Build runs only on main and on releases, so it never
       # builds a PR. Boot builds amd64 and aarch64 natively on pull_request.
