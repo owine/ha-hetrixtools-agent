@@ -35,7 +35,7 @@ jobs:
         with:
           dockerfile: hetrixtools-agent/Dockerfile
           config: .hadolint.yaml
-          failure-threshold: error
+          failure-threshold: warning
       - name: yamllint
         run: |
           yamllint --version
