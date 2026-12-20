@@ -40,7 +40,7 @@ jobs:
     # release events always pass. The ignore sits on the `if:` line because
     # the reported line is inside the block scalar, where a `#` would become
     # part of the expression.
-    if: >- # zizmor: ignore[bot-conditions] can only skip an unprivileged push build, never run one
+    if: >- # zizmor: ignore[bot-conditions] can only skip a push build that pushes/signs nothing; releases pass
       github.event_name != 'push' ||
       !(startsWith(github.event.head_commit.message, 'chore(release): publish ') &&
         github.actor == 'ha-hetrixtools-agent-release-bot[bot]')
