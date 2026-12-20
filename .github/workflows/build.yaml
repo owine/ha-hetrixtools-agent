@@ -34,7 +34,13 @@ jobs:
     # redundant no-push build. The message prefix must match the headline
     # promote commits with. The
     # actor check keeps a human commit with the same prefix from being skipped.
-    if: >-
+    # zizmor flags that actor check as spoofable. Spoofing it could only skip
+    # this push build, which pushes and signs nothing (build's push/cosign and
+    # every later job are release-only). It can never make a job run, and
+    # release events always pass. The ignore sits on the `if:` line because
+    # the reported line is inside the block scalar, where a `#` would become
+    # part of the expression.
+    if: >- # zizmor: ignore[bot-conditions] can only skip an unprivileged push build, never run one
       github.event_name != 'push' ||
       !(startsWith(github.event.head_commit.message, 'chore(release): publish ') &&
         github.actor == 'ha-hetrixtools-agent-release-bot[bot]')
