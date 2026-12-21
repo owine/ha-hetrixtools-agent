@@ -23,7 +23,7 @@ jobs:
     # Renovate pins this to renovate-config's main by digest and soaks each
     # bump 3 days. To pick up a change to the reusable workflow now, tick the
     # bump under the Dependency Dashboard's "Pending Status Checks".
-    uses: owine/renovate-config/.github/workflows/apk-arch-rerun.yml@99366f78a8f4e7488ee5efcf5df0ce35ed0000c0 # main
+    uses: owine/renovate-config/.github/workflows/apk-arch-rerun.yml@86c51f70f954d7585685b5cbc29c8b2ccc213ccc # main
     with:
       # Boot, not Build: Build runs only on main and on releases, so it never
       # builds a PR. Boot builds amd64 and aarch64 natively on pull_request.
