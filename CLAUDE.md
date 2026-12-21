@@ -11,12 +11,9 @@ A Home Assistant app repository (HA now says "app" for what it used to call an "
 Run everything from the repo root; tests use repo-relative paths.
 
 ```sh
-# Unit tests (bats). CI runs this exact list in .github/workflows/lint.yaml
+# Unit tests (bats). CI runs this same command in .github/workflows/lint.yaml
 # CI installs bats-core at the version/commit pinned in lint.yaml; locally, whatever bats is on PATH runs.
-bats tests/render-config.bats tests/detect-interfaces.bats tests/debug-log-filter.bats \
-  tests/ping-rtt.bats tests/probe-debug-log.bats tests/tcp-probe.bats \
-  tests/release-gate.bats tests/upstream-delta.bats tests/renovate-config.bats \
-  tests/dry-run.bats tests/docs-agent-version.bats
+bats tests/
 
 # One file, or one test by name
 bats tests/render-config.bats
@@ -47,7 +44,7 @@ CI runs shellcheck on the helper scripts by name and never on `hetrixtools_agent
 
 Tests that execute the agent need bash ≥ 4, and `dry-run.bats` also needs Linux `/proc`. On macOS's stock bash 3.2 they skip rather than fail, so a green local run does not mean they ran. `renovate-config.bats` skips without `node`.
 
-`lint.yaml` names every shellcheck target and every `.bats` file, with no globs. **A new shell script is not shellchecked, and a new `.bats` file is not run, until it is added to `.github/workflows/lint.yaml`.**
+`lint.yaml` runs every `.bats` file directly in `tests/`, so a new one there is picked up on its own (one in a subdirectory is not). It names every shellcheck target, with no globs. **A new shell script is not shellchecked until it is added to `.github/workflows/lint.yaml`.**
 
 ## Runtime architecture
 
