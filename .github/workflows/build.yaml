@@ -344,7 +344,11 @@ jobs:
     # published the release, since a failure here means the release silently
     # never ships (the store keeps the previous version).
     if: failure() && github.event_name == 'release'
-    runs-on: ubuntu-26.04
+    # Only gh API calls (no Docker), so ubuntu-slim, the 1-vCPU container
+    # runner. Its label floats, and Renovate deliberately doesn't track it.
+    # The timeout sits well inside slim's 15-minute job kill.
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
     permissions:
       issues: write
     steps:
