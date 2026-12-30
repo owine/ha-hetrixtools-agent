@@ -1,7 +1,7 @@
 # Home Assistant base image — multi-arch minimal Alpine; buildx selects the arch
 # per native-runner build. Pinned to a tag + digest (Renovate keeps the digest
 # current). For local testing you can override with a plain tag (no digest), e.g.
-#   --build-arg BUILD_FROM=ghcr.io/home-assistant/base:3.24
+#   --build-arg BUILD_FROM=ghcr.io/home-assistant/base:3.25
 ARG BUILD_FROM=ghcr.io/home-assistant/base:3.25@sha256:819f73d679a1b47a63b600c367c9c7c811326b0fc40e45aceafbc177b8ea39cd
 FROM ${BUILD_FROM}
 
@@ -20,7 +20,7 @@ FROM ${BUILD_FROM}
 # newest build of each apk and purges the rest, so a drifted pin fails the build
 # rather than silently installing something stale — every pin must co-bump in
 # one PR, which is what the shared :alpine preset's grouping guarantees. When
-# the base image crosses a release line, update the `branch=v3.24` in
+# the base image crosses a release line, update the `branch=v3.25` in
 # renovate.json's apk registryUrls to match. The `apk upgrade` below
 # moves base packages forward too, including bash and curl, which the base
 # already ships; that is the same failure, surfacing for a pin that has fallen
@@ -41,18 +41,18 @@ ARG APK_REFRESH=""
 RUN echo "apk refresh: ${APK_REFRESH:-none}" \
     && apk upgrade --no-cache \
     && apk add --no-cache \
-    bash=5.3.9-r1 \
-    coreutils=9.11-r0 \
-    curl=8.23.0-r0 \
+    bash=5.3.9-r2 \
+    coreutils=9.11-r3 \
+    curl=8.24.0-r0 \
     grep=3.12-r0 \
-    iproute2=7.0.0-r0 \
+    iproute2=7.3.0-r0 \
     iputils-ping=20250605-r2 \
-    lm-sensors=3.6.0-r5 \
-    mdadm=4.3-r3 \
-    nvme-cli=2.16-r1 \
-    procps-ng=4.0.6-r0 \
+    lm-sensors=3.6.2-r0 \
+    mdadm=4.6-r0 \
+    nvme-cli=3.2-r0 \
+    procps-ng=4.0.7-r2 \
     smartmontools=7.5-r0 \
-    util-linux=2.42.3-r1 \
+    util-linux=2.42.4-r3 \
     wget=1.25.0-r3
 
 COPY rootfs /
