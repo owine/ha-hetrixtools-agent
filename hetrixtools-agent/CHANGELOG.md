@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.3](https://github.com/owine/ha-hetrixtools-agent/compare/hetrixtools-agent-v0.4.2...hetrixtools-agent-v0.4.3) (2026-12-30)
+
+**2 dependency updates**
+
+### 📦 Dependencies
+
+- update ghcr.io/home-assistant/base docker tag to v3.25 ([#113](https://github.com/owine/ha-hetrixtools-agent/issues/113))
+  - Moves the app from Alpine 3.24 to 3.25, which also updates the tools the agent uses to read your hardware: `nvme-cli` 2.16 → 3.2, `mdadm` 4.3 → 4.6 and `lm-sensors` 3.6.0 → 3.6.2.
+  - `nvme-cli` 3.x formats its drive health report slightly differently. If NVMe health looks wrong in HetrixTools after updating, please open an issue.
+- update ghcr.io/home-assistant/base:3.24 docker digest to 79952bf ([#112](https://github.com/owine/ha-hetrixtools-agent/issues/112))
+
 ## [0.4.2](https://github.com/owine/ha-hetrixtools-agent/compare/hetrixtools-agent-v0.4.1...hetrixtools-agent-v0.4.2) (2026-12-12)
 
 _No user-facing changes._
